@@ -13,8 +13,9 @@ if (!JWT_SECRET) {
  * Generate a signed JWT token for a user.
  * Default expiry: 7 days.
  */
-export function generateJWT(payload: JWTPayload, expiresIn = "7d"): string {
-  return jwt.sign(payload, JWT_SECRET!, { expiresIn });
+export function generateJWT(payload: JWTPayload, expiresIn: string = "7d"): string {
+  const options: jwt.SignOptions = { expiresIn: expiresIn as unknown as number };
+  return jwt.sign(payload as object, JWT_SECRET!, options);
 }
 
 /**

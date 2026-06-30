@@ -80,3 +80,31 @@ export const registerSchema = userSchemaZod
   });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
+
+// ─── Superadmin Schemas ────────────────────────────────────────────────────
+
+export const createMessSchema = z.object({
+  messName: z
+    .string()
+    .min(2, "Mess name must be at least 2 characters")
+    .max(200, "Mess name must be at most 200 characters")
+    .trim(),
+  address: z
+    .string()
+    .max(500, "Address must be at most 500 characters")
+    .optional()
+    .or(z.literal("")),
+  ownerName: z
+    .string()
+    .min(2, "Owner name must be at least 2 characters")
+    .max(100, "Owner name must be at most 100 characters")
+    .trim(),
+  phone: z
+    .string()
+    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"),
+  password: z
+    .string()
+    .min(6, "Password must be at least 6 characters"),
+});
+
+export type CreateMessInput = z.infer<typeof createMessSchema>;
