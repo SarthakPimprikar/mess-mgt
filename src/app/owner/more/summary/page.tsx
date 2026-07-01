@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { PageHeader, LoadingSpinner } from "@/components/ui";
+import { PageHeader, LoadingSpinner, Skeleton } from "@/components/ui";
 import { SummaryCard } from "@/components/owner/summary/SummaryCard";
 import { MonthlySelector } from "@/components/owner/summary/MonthlySelector";
 import { AttendanceChart } from "@/components/owner/summary/AttendanceChart";
@@ -58,8 +58,18 @@ export default function MonthlySummaryPage() {
         />
 
         {isLoading ? (
-          <div className="py-20 flex justify-center">
-            <LoadingSpinner size="lg" />
+          <div className="space-y-8">
+            <div className="grid grid-cols-2 gap-3">
+              {[1, 2].map(i => (
+                <Skeleton key={i} className="h-28 w-full rounded-xl" />
+              ))}
+            </div>
+            <Skeleton className="h-40 w-full rounded-xl" />
+            <div className="grid grid-cols-2 gap-3">
+              {[1, 2, 3, 4].map(i => (
+                <Skeleton key={i} className="h-24 w-full rounded-xl" />
+              ))}
+            </div>
           </div>
         ) : !stats ? (
           <div className="py-10 text-center text-text-muted">No data available.</div>

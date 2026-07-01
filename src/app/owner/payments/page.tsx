@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PageHeader, LoadingSpinner } from "@/components/ui";
+import { PageHeader, LoadingSpinner, Skeleton } from "@/components/ui";
 import { toast } from "sonner";
 import { PaymentCard, type PaymentMember } from "@/components/owner/payments/PaymentCard";
 import { PaymentSummary } from "@/components/owner/payments/PaymentSummary";
@@ -49,8 +49,17 @@ export default function PaymentsPage() {
 
       <div className="px-4 py-4">
         {isLoading ? (
-          <div className="py-20 flex justify-center">
-            <LoadingSpinner size="lg" />
+          <div className="space-y-4">
+            <Skeleton className="h-24 w-full rounded-2xl" />
+            <div className="flex gap-2">
+              <Skeleton className="h-10 flex-1 rounded-full" />
+              <Skeleton className="h-10 flex-1 rounded-full" />
+            </div>
+            <div className="space-y-3 pt-4">
+              {[1, 2, 3].map(i => (
+                <Skeleton key={i} className="h-24 w-full rounded-xl" />
+              ))}
+            </div>
           </div>
         ) : (
           <>

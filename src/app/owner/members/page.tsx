@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PageHeader, LoadingSpinner } from "@/components/ui";
+import { PageHeader, LoadingSpinner, Skeleton } from "@/components/ui";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import type { IMember } from "@/types";
@@ -61,8 +61,22 @@ export default function MembersListingPage() {
             />
 
             {isLoading ? (
-              <div className="py-20 flex justify-center">
-                <LoadingSpinner />
+              <div className="space-y-3 pb-24">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="bg-surface rounded-xl border border-border-light p-4 shadow-card">
+                    <div className="flex justify-between items-start mb-3">
+                      <div className="flex flex-col gap-2 w-1/2">
+                        <Skeleton className="h-5 w-3/4" />
+                        <Skeleton className="h-4 w-1/2" />
+                      </div>
+                      <Skeleton className="h-6 w-16 rounded-full" />
+                    </div>
+                    <div className="flex gap-2">
+                      <Skeleton className="h-6 w-20 rounded-full" />
+                      <Skeleton className="h-6 w-20 rounded-full" />
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : members.length === 0 ? (
               <div className="py-20 text-center text-text-muted">

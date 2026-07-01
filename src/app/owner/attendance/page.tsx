@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { PageHeader, LoadingSpinner } from "@/components/ui";
+import { PageHeader, Skeleton } from "@/components/ui";
 import { toast } from "sonner";
 import { MealSelector } from "@/components/owner/attendance/MealSelector";
 import { AttendanceCard, type AttendanceMember } from "@/components/owner/attendance/AttendanceCard";
@@ -109,8 +109,19 @@ export default function AttendancePage() {
         <MealSelector selected={mealType} onSelect={setMealType} />
 
         {isLoading ? (
-          <div className="py-20 flex justify-center">
-            <LoadingSpinner size="lg" />
+          <div className="space-y-3">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="bg-surface rounded-xl border border-border-light p-4 shadow-card flex items-center justify-between">
+                <div className="flex gap-4 items-center">
+                  <Skeleton className="w-10 h-10 rounded-full" />
+                  <div className="space-y-2">
+                    <Skeleton className="h-5 w-32" />
+                    <Skeleton className="h-4 w-20" />
+                  </div>
+                </div>
+                <Skeleton className="w-8 h-8 rounded-full" />
+              </div>
+            ))}
           </div>
         ) : members.length === 0 ? (
           <AttendanceEmptyState mealType={mealType} />

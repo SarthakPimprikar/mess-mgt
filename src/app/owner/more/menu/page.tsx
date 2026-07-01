@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { PageHeader, LoadingSpinner, Button } from "@/components/ui";
+import { PageHeader, LoadingSpinner, Button, Skeleton } from "@/components/ui";
 import { MenuCard } from "@/components/owner/menu/MenuCard";
 import { MenuEditor } from "@/components/owner/menu/MenuEditor";
 import { toast } from "sonner";
@@ -69,8 +69,17 @@ export default function MenuPage() {
 
       <div className="flex-1 overflow-y-auto px-4 py-6">
         {isLoading ? (
-          <div className="py-20 flex justify-center">
-            <LoadingSpinner size="lg" />
+          <div className="space-y-6">
+            {[1, 2].map(i => (
+              <div key={i} className="bg-surface rounded-xl border border-border-light p-5 shadow-card">
+                <Skeleton className="h-6 w-32 mb-4" />
+                <div className="flex gap-2 flex-wrap">
+                  {[1, 2, 3].map(j => (
+                    <Skeleton key={j} className="h-8 w-24 rounded-full" />
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div className="space-y-6">

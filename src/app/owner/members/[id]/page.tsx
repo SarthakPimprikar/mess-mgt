@@ -2,7 +2,7 @@
 
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
-import { PageHeader, Card, Button, LoadingSpinner } from "@/components/ui";
+import { PageHeader, Card, Button, LoadingSpinner, ConfirmDialog } from "@/components/ui";
 import { Phone, MapPin, Calendar, FileText, Ban, User, IndianRupee } from "lucide-react";
 import { PaymentHistory } from "@/components/owner/payments/PaymentHistory";
 import { toast } from "sonner";
@@ -15,6 +15,7 @@ export default function MemberDetailsPage({ params }: { params: Promise<{ id: st
   const [member, setMember] = useState<(IMember & { _id: string }) | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isDisabling, setIsDisabling] = useState(false);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
   useEffect(() => {
     const fetchMember = async () => {
@@ -39,9 +40,12 @@ export default function MemberDetailsPage({ params }: { params: Promise<{ id: st
     fetchMember();
   }, [id, router]);
 
-  const handleDisable = async () => {
-    if (!confirm("Are you sure you want to disable this member? They will no longer appear in daily attendance.")) return;
-    
+  const handleDisable = () => {
+    setIsConfirmOpen(true);
+  };
+
+  const executeDisable = async () => {
+    setIsConfirmOpen(false);
     setIsDisabling(true);
     try {
       const res = await fetch(`/api/owner/members/${id}`, {
@@ -191,6 +195,15 @@ export default function MemberDetailsPage({ params }: { params: Promise<{ id: st
           </Button>
         </div>
 
+        <ConfirmDialog
+          isOpen={isConfirmOpen}
+          title="Disable Member"
+          description="Are you sure you want to disable this member? They will no longer appear in daily attendance."
+          confirmText="Disable"
+          isDestructive={true}
+          onConfirm={executeDisable}
+          onCancel={() => setIsConfirmOpen(false)}
+        />
       </div>
     </div>
   );

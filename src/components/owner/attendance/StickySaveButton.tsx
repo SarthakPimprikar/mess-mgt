@@ -11,7 +11,7 @@ interface StickySaveButtonProps {
 
 export function StickySaveButton({ mealType, onSave, isLoading, isDisabled }: StickySaveButtonProps) {
   return (
-    <div className="fixed bottom-[80px] left-0 right-0 z-40 bg-white/80 backdrop-blur-md border-t border-border-light pb-2 pt-3 px-4">
+    <div className="fixed bottom-[80px] left-0 right-0 z-40 bg-surface/80 backdrop-blur-md border-t border-border-light pb-2 pt-3 px-4">
       <div className="max-w-lg mx-auto">
         <Button
           fullWidth
