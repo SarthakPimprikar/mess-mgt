@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
 // Routes that don't require authentication
-const PUBLIC_ROUTES = ["/login", "/api/auth/login"];
+const PUBLIC_ROUTES = ["/login", "/api/auth/login", "/api/dev/seed-demo-data"];
 
 // Role-based route prefixes
 const ROLE_ROUTES: Record<string, string> = {

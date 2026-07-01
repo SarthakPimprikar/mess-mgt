@@ -1,20 +1,96 @@
 "use client";
 
-import { PageHeader } from "@/components/ui";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { PageHeader, LoadingSpinner } from "@/components/ui";
+import { Plus } from "lucide-react";
+import { toast } from "sonner";
+import type { IMember } from "@/types";
 
-export default function MembersPlaceholder() {
+import { MemberCard } from "@/components/owner/members/MemberCard";
+import { MemberEmptyState } from "@/components/owner/members/MemberEmptyState";
+import { MemberFilters } from "@/components/owner/members/MemberFilters";
+
+export default function MembersListingPage() {
+  const router = useRouter();
+  const [members, setMembers] = useState<(IMember & { _id: string })[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [planFilter, setPlanFilter] = useState("all");
+
+  const fetchMembers = async (search = "", plan = "all") => {
+    setIsLoading(true);
+    try {
+      const url = new URL("/api/owner/members", window.location.origin);
+      if (search) url.searchParams.append("search", search);
+      if (plan && plan !== "all") url.searchParams.append("paymentType", plan);
+
+      const res = await fetch(url.toString());
+      const json = await res.json();
+      
+      if (json.success) {
+        setMembers(json.data);
+      } else {
+        toast.error(json.message || "Failed to load members");
+      }
+    } catch (error) {
+      toast.error("Network error");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMembers(searchTerm, planFilter);
+  }, [searchTerm, planFilter]);
+
+  const hasNoMembersEver = members.length === 0 && !searchTerm && planFilter === "all";
+
   return (
-    <div className="flex-1 flex flex-col bg-surface-background animate-fade-in">
+    <div className="flex-1 flex flex-col bg-surface-background animate-fade-in relative min-h-screen">
       <PageHeader title="Members" />
-      <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-20 h-20 rounded-full bg-primary-50 flex items-center justify-center mb-4">
-          <span className="text-3xl text-primary-600">👥</span>
-        </div>
-        <h2 className="text-xl font-bold text-text-primary mb-2">Members Module</h2>
-        <p className="text-sm text-text-muted">
-          This module is coming soon. You will be able to add, manage, and view all mess members here.
-        </p>
+
+      <div className="flex-1 px-4 py-4 flex flex-col">
+        {!isLoading && hasNoMembersEver ? (
+          <MemberEmptyState />
+        ) : (
+          <>
+            <MemberFilters 
+              onSearch={setSearchTerm} 
+              onFilterPlan={setPlanFilter} 
+            />
+
+            {isLoading ? (
+              <div className="py-20 flex justify-center">
+                <LoadingSpinner />
+              </div>
+            ) : members.length === 0 ? (
+              <div className="py-20 text-center text-text-muted">
+                No members found matching your search.
+              </div>
+            ) : (
+              <div className="space-y-3 pb-24">
+                {members.map((member) => (
+                  <MemberCard key={member._id} member={member} />
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </div>
+
+      {/* Floating Action Button */}
+      {(!hasNoMembersEver || isLoading) && (
+        <div className="fixed bottom-[84px] right-4 left-4 max-w-lg mx-auto flex justify-end pointer-events-none z-40">
+          <button
+            onClick={() => router.push("/owner/members/new")}
+            className="flex items-center justify-center w-14 h-14 bg-primary-600 text-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] pointer-events-auto hover:bg-primary-700 active:scale-95 transition-all"
+            aria-label="Add Member"
+          >
+            <Plus className="h-7 w-7" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,9 +3,11 @@
 import { useAuth } from "@/features/auth";
 import { PageHeader, Card, Button } from "@/components/ui";
 import { LogOut, User, Building2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function MorePlaceholder() {
   const { logout, user } = useAuth();
+  const router = useRouter();
 
   return (
     <div className="flex-1 flex flex-col bg-surface-background animate-fade-in">
@@ -26,6 +28,33 @@ export default function MorePlaceholder() {
           <h3 className="text-sm font-semibold text-text-secondary uppercase tracking-wide px-1">
             Preferences
           </h3>
+          <Card 
+            hoverable 
+            className="p-4 flex items-center gap-4 cursor-pointer mb-3"
+            onClick={() => router.push("/owner/more/summary")}
+          >
+            <div className="w-10 h-10 rounded-full bg-success-50 flex items-center justify-center">
+              <span className="text-lg">📊</span>
+            </div>
+            <div className="flex-1">
+              <p className="font-semibold text-text-primary">Monthly Summary</p>
+              <p className="text-xs text-text-muted">Earnings, attendance, and more</p>
+            </div>
+          </Card>
+          <Card 
+            hoverable 
+            className="p-4 flex items-center gap-4 cursor-pointer mb-3"
+            onClick={() => router.push("/owner/more/menu")}
+          >
+            <div className="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center">
+              <span className="text-lg">🍽️</span>
+            </div>
+            <div className="flex-1">
+              <p className="font-semibold text-text-primary">Today's Menu</p>
+              <p className="text-xs text-text-muted">Manage what's cooking today</p>
+            </div>
+          </Card>
+
           <Card hoverable className="p-4 flex items-center gap-4 cursor-pointer">
             <div className="w-10 h-10 rounded-full bg-surface-secondary flex items-center justify-center">
               <Building2 className="h-5 w-5 text-text-secondary" />

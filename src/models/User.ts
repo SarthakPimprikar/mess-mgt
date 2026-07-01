@@ -15,7 +15,7 @@ const UserSchema = new Schema<IUserDocument>(
       required: [true, "Phone number is required"],
       unique: true,
       validate: {
-        validator: (v: string) => /^[6-9]\d{9}$/.test(v),
+        validator: (v: string) => /^\d{10}$/.test(v),
         message: "Enter a valid 10-digit Indian mobile number",
       },
     },

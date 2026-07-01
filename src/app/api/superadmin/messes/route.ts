@@ -36,12 +36,20 @@ export async function POST(request: NextRequest) {
     const validation = createMessSchema.safeParse(body);
 
     if (!validation.success) {
-      return authError(validation.error.errors[0].message, 400);
+      return authError(validation.error.issues[0].message, 400);
     }
 
     const data = validation.data;
 
     await connectDB();
+
+    // Ensure collections exist to prevent 'Cannot create namespace in multi-document transaction' error
+    try {
+      await User.createCollection();
+    } catch (e) { /* ignore if already exists */ }
+    try {
+      await Mess.createCollection();
+    } catch (e) { /* ignore if already exists */ }
 
     // Check for duplicate phone number
     const existingUser = await User.findOne({ phone: data.phone });
@@ -88,12 +96,13 @@ export async function POST(request: NextRequest) {
       { success: true, message: "Mess created successfully" },
       { status: 201 }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error("Create mess error:", error);
     if (session) {
       await session.abortTransaction();
       session.endSession();
     }
-    return authError("Failed to create mess", 500);
+    return authError(error.message || "Failed to create mess", 500);
   }
 }
+
